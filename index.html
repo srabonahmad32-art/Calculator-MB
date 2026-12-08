@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101020">
+  <meta name="description" content="Nova Calculator - normal, scientific and currency calculator.">
+  <title>Nova Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand">NOVA <span>CALCULATOR</span></div>
+        <p class="subtitle">Smart calculations, one place.</p>
+      </div>
+      <button class="history-toggle" id="historyToggle" type="button" aria-label="Toggle history">History</button>
+    </header>
+
+    <nav class="tabs" aria-label="Calculator modes">
+      <button class="tab active" data-mode="normal" type="button">Normal</button>
+      <button class="tab" data-mode="scientific" type="button">Scientific</button>
+      <button class="tab" data-mode="money" type="button">Money changer</button>
+    </nav>
+
+    <section class="calculator-panel" id="calculatorPanel">
+      <div class="display" id="display">
+        <div class="display-label" id="displayLabel">NORMAL CALCULATOR</div>
+        <div class="expression" id="expression" aria-live="polite">0</div>
+        <div class="result" id="result"> </div>
+      </div>
+
+      <div class="angle-row hidden" id="angleRow">
+        <span>Angle mode</span>
+        <div class="angle-switch">
+          <button id="degButton" class="small-option active" type="button">DEG</button>
+          <button id="radButton" class="small-option" type="button">RAD</button>
+        </div>
+      </div>
+
+      <div class="keypad" id="normalKeys">
+        <button class="key utility" data-action="clear" type="button">AC</button>
+        <button class="key utility" data-action="backspace" type="button">⌫</button>
+        <button class="key utility" data-value="%" type="button">%</button>
+        <button class="key operator" data-value="÷" type="button">÷</button>
+        <button class="key" data-value="7" type="button">7</button>
+        <button class="key" data-value="8" type="button">8</button>
+        <button class="key" data-value="9" type="button">9</button>
+        <button class="key operator" data-value="×" type="button">×</button>
+        <button class="key" data-value="4" type="button">4</button>
+        <button class="key" data-value="5" type="button">5</button>
+        <button class="key" data-value="6" type="button">6</button>
+        <button class="key operator" data-value="-" type="button">−</button>
+        <button class="key" data-value="1" type="button">1</button>
+        <button class="key" data-value="2" type="button">2</button>
+        <button class="key" data-value="3" type="button">3</button>
+        <button class="key operator" data-value="+" type="button">+</button>
+        <button class="key utility" data-value="(" type="button">(</button>
+        <button class="key" data-value="0" type="button">0</button>
+        <button class="key" data-value="." type="button">.</button>
+        <button class="key equals" data-action="equals" type="button">=</button>
+      </div>
+
+      <div class="keypad scientific-keys hidden" id="scientificKeys">
+        <button class="key utility" data-action="clear" type="button">AC</button>
+        <button class="key utility" data-action="backspace" type="button">⌫</button>
+        <button class="key utility" data-value="(" type="button">(</button>
+        <button class="key utility" data-value=")" type="button">)</button>
+        <button class="key operator" data-value="÷" type="button">÷</button>
+        <button class="key function" data-value="sin(" type="button">sin</button>
+        <button class="key function" data-value="cos(" type="button">cos</button>
+        <button class="key function" data-value="tan(" type="button">tan</button>
+        <button class="key function" data-value="sqrt(" type="button">√</button>
+        <button class="key operator" data-value="×" type="button">×</button>
+        <button class="key function" data-value="log(" type="button">log</button>
+        <button class="key function" data-value="ln(" type="button">ln</button>
+        <button class="key function" data-value="π" type="button">π</button>
+        <button class="key function" data-value="^" type="button">xʸ</button>
+        <button class="key operator" data-value="-" type="button">−</button>
+        <button class="key function" data-value="asin(" type="button">sin⁻¹</button>
+        <button class="key function" data-value="acos(" type="button">cos⁻¹</button>
+        <button class="key function" data-value="atan(" type="button">tan⁻¹</button>
+        <button class="key function" data-value="!" type="button">x!</button>
+        <button class="key operator" data-value="+" type="button">+</button>
+        <button class="key" data-value="7" type="button">7</button>
+        <button class="key" data-value="8" type="button">8</button>
+        <button class="key" data-value="9" type="button">9</button>
+        <button class="key" data-value="4" type="button">4</button>
+        <button class="key" data-value="5" type="button">5</button>
+        <button class="key" data-value="6" type="button">6</button>
+        <button class="key" data-value="1" type="button">1</button>
+        <button class="key" data-value="2" type="button">2</button>
+        <button class="key" data-value="3" type="button">3</button>
+        <button class="key" data-value="0" type="button">0</button>
+        <button class="key" data-value="." type="button">.</button>
+        <button class="key equals" data-action="equals" type="button">=</button>
+      </div>
+
+      <section class="money-panel hidden" id="moneyPanel">
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" inputmode="decimal" placeholder="Enter amount" value="1" min="0">
+        <div class="currency-row">
+          <div>
+            <label for="fromCurrency">From</label>
+            <select id="fromCurrency"></select>
+          </div>
+          <button class="swap-button" id="swapCurrencies" type="button" aria-label="Swap currencies">⇄</button>
+          <div>
+            <label for="toCurrency">To</label>
+            <select id="toCurrency"></select>
+          </div>
+        </div>
+        <button class="convert-button" id="convertButton" type="button">Convert currency</button>
+        <div class="conversion-result" id="conversionResult">Enter an amount and convert.</div>
+        <p class="rate-note" id="rateNote">Exchange rates require an internet connection.</p>
+      </section>
+    </section>
+
+    <aside class="history-panel hidden" id="historyPanel">
+      <div class="history-heading">
+        <h2>Calculation history</h2>
+        <button id="clearHistory" type="button">Clear</button>
+      </div>
+      <div id="historyList" class="history-list"><p class="empty-history">No calculations yet.</p></div>
+    </aside>
+
+    <footer class="footer">NOVA CALCULATOR <span>•</span> Works on phone and laptop</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
